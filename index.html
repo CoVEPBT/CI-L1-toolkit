@@ -8,25 +8,49 @@
   :root { color-scheme: light dark; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    max-width: 720px;
+    max-width: 760px;
     margin: 4rem auto;
     padding: 0 1.5rem;
     line-height: 1.5;
   }
   h1 { margin-bottom: 0.25rem; }
+  h2 { margin-top: 2rem; }
   .muted { color: #666; margin-top: 0; }
-  ul { padding-left: 1.25rem; }
-  li { margin: 0.4rem 0; }
-  a { color: #0b66c2; text-decoration: none; }
-  a:hover { text-decoration: underline; }
+  .tools { list-style: none; padding: 0; margin: 1rem 0; }
+  .tools li {
+    padding: 1rem 1.25rem;
+    margin: 0.5rem 0;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+  }
+  .tools a {
+    color: #0b66c2;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+  .tools a:hover { text-decoration: underline; }
+  .tools p { margin: 0.35rem 0 0; color: #555; }
 </style>
 </head>
 <body>
   <h1>Continuous Improvement Toolkit</h1>
-  <p class="muted">Internal tools for the CI Hub.</p>
-  <h2>Tools</h2>
-  <ul>
-    <li><a href="tools/decision-tree/">Decision Tree</a></li>
+  <p class="muted">Decision trees and resources for the CI Hub at CoVE.</p>
+
+  <h2>Decision trees</h2>
+  <ul class="tools">
+    <li>
+      <a href="tools/dt-landing/">Continuous Improvement at CoVE</a>
+      <p>Main entry point - figure out what you need today.</p>
+    </li>
+    <li>
+      <a href="tools/dt-sponsor/">Sponsoring an improvement</a>
+      <p>Guidance for sponsors of an improvement initiative.</p>
+    </li>
+    <li>
+      <a href="tools/dt-toolkit/">PDCA Toolkit</a>
+      <p>What you need from the PDCA toolkit, by stage.</p>
+    </li>
   </ul>
 </body>
 </html>

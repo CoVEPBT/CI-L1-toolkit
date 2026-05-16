@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDCA Toolkit — what do you need?</title>
+<style>
+  /* ============================================================
+     CSS variables - matches the rest of the toolkit
+     ============================================================ */
+  :root {
+    --rmit-navy: #000F4B;
+    --rmit-red: #E60028;
+    --rmit-red-hover: #C41822;
+    --plan: #000F4B;
+    --do: #E60028;
+    --check: #4A4A5E;
+    --act: #0A5128;
+    --ink: #1A1A2E;
+    --ink-soft: #4A4A5E;
+    --ink-muted: #6B6B7D;
+    --bg-soft: #F5F6FA;
+    --bg-tint: #EEF0F7;
+    --bg-warn: #FEF3D2;
+    --bg-warn-ink: #6B4A0E;
+    --bg-success: #E8F0EA;
+    --border: #D8DAE5;
+    --border-soft: #E8EAF2;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+  }
+
+  /* ============================================================
+     Reset & base
+     ============================================================ */
+  * { box-sizing: border-box; }
+
+  /* Scoped to the widget so it doesn't bleed out into SharePoint */
+  .dtree {
+    font-family: 'Aptos', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    line-height: 1.5;
+    font-size: 15px;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 24px;
+    background: #fff;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-soft);
+  }
+
+  .dtree * { box-sizing: border-box; }
+
+  /* ============================================================
+     Header
+     ============================================================ */
+  .dtree-header {
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .dtree-eyebrow {
+    color: var(--rmit-red);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .dtree-title {
+    color: var(--rmit-navy);
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 4px;
+    line-height: 1.25;
+  }
+  .dtree-lede {
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 0;
+  }
+
+  /* ============================================================
+     Progress / step indicator
+     ============================================================ */
+  .dtree-progress {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+  .dtree-progress-label {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .dtree-restart {
+    background: none;
+    border: none;
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    display: none;
+    text-decoration: underline;
+    text-decoration-color: var(--border);
+  }
+  .dtree-restart:hover {
+    color: var(--rmit-navy);
+    background: var(--bg-tint);
+  }
+  .dtree-restart.visible { display: inline-block; }
+  .dtree-restart::before { content: '↺  '; }
+
+  /* ============================================================
+     Question card
+     ============================================================ */
+  .dtree-question {
+    margin-bottom: 8px;
+  }
+  .dtree-q-title {
+    color: var(--rmit-navy);
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    letter-spacing: -0.2px;
+    line-height: 1.3;
+  }
+  .dtree-q-help {
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 0 0 20px;
+  }
+
+  /* Answer options */
+  .dtree-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .dtree-option {
+    text-align: left;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 16px 20px;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    color: var(--ink);
+    transition: border-color 0.12s, transform 0.08s, box-shadow 0.12s, background 0.08s;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    line-height: 1.4;
+  }
+  .dtree-option:hover {
+    border-color: var(--rmit-navy);
+    background: var(--bg-tint);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 15, 75, 0.06);
+  }
+  .dtree-option:focus {
+    outline: 2px solid var(--rmit-red);
+    outline-offset: 2px;
+  }
+  .dtree-option-text {
+    flex: 1;
+  }
+  .dtree-option-title {
+    display: block;
+    font-weight: 600;
+    color: var(--rmit-navy);
+    margin-bottom: 4px;
+  }
+  .dtree-option-desc {
+    display: block;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+  .dtree-option-arrow {
+    color: var(--ink-muted);
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .dtree-option:hover .dtree-option-arrow {
+    color: var(--rmit-navy);
+  }
+
+  /* ============================================================
+     Back link
+     ============================================================ */
+  .dtree-back {
+    background: none;
+    border: none;
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    padding: 8px 0;
+    margin-top: 16px;
+    text-decoration: none;
+  }
+  .dtree-back::before { content: '←  '; }
+  .dtree-back:hover { color: var(--rmit-navy); }
+  .dtree-back.hidden { display: none; }
+
+  /* ============================================================
+     Result card
+     ============================================================ */
+  .dtree-result {
+    border-radius: var(--radius-md);
+    padding: 28px 28px 24px;
+    margin-bottom: 8px;
+    border-left: 5px solid var(--rmit-navy);
+    background: var(--bg-tint);
+  }
+  .dtree-result-eyebrow {
+    color: var(--rmit-red);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .dtree-result-title {
+    color: var(--rmit-navy);
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 10px;
+    letter-spacing: -0.2px;
+    line-height: 1.25;
+  }
+  .dtree-result-why {
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 0 0 20px;
+    line-height: 1.55;
+  }
+  .dtree-result-why strong {
+    color: var(--rmit-navy);
+  }
+  .dtree-result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .dtree-btn-primary {
+    background: var(--rmit-red);
+    color: #fff;
+    padding: 11px 20px;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+  .dtree-btn-primary:hover { background: var(--rmit-red-hover); }
+  .dtree-btn-primary::after { content: ' →'; }
+  .dtree-btn-secondary {
+    background: #fff;
+    color: var(--rmit-navy);
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1.5px solid var(--rmit-navy);
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+  .dtree-btn-secondary:hover { background: var(--bg-tint); }
+
+  /* Variants for result card colour by branch */
+  .dtree-result.variant-lead {
+    border-left-color: var(--rmit-navy);
+    background: var(--bg-tint);
+  }
+  .dtree-result.variant-sponsor {
+    border-left-color: var(--act);
+    background: var(--bg-success);
+  }
+  .dtree-result.variant-sponsor .dtree-result-eyebrow { color: var(--act); }
+  .dtree-result.variant-warn {
+    border-left-color: #B8860B;
+    background: var(--bg-warn);
+  }
+  .dtree-result.variant-warn .dtree-result-title { color: var(--bg-warn-ink); }
+  .dtree-result.variant-warn .dtree-result-eyebrow { color: var(--bg-warn-ink); }
+  .dtree-result.variant-warn .dtree-result-why { color: var(--bg-warn-ink); }
+
+  /* Result footnote */
+  .dtree-result-footnote {
+    border-top: 1px solid rgba(0, 15, 75, 0.08);
+    padding-top: 14px;
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .dtree-result-footnote strong { color: var(--rmit-navy); }
+  .dtree-result-footnote a {
+    color: var(--rmit-navy);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px dashed var(--rmit-navy);
+  }
+  .dtree-result-footnote a:hover {
+    border-bottom-style: solid;
+  }
+
+  /* ============================================================
+     Animations
+     ============================================================ */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .dtree-stage {
+    animation: fadeIn 0.25s ease-out;
+  }
+
+  /* ============================================================
+     Mobile
+     ============================================================ */
+  @media (max-width: 600px) {
+    .dtree { padding: 20px 16px; border-radius: var(--radius-md); }
+    .dtree-title { font-size: 20px; }
+    .dtree-q-title { font-size: 19px; }
+    .dtree-option { padding: 14px 16px; font-size: 14px; }
+    .dtree-result { padding: 22px 20px 20px; }
+    .dtree-result-title { font-size: 20px; }
+    .dtree-btn-primary, .dtree-btn-secondary { width: 100%; justify-content: center; }
+  }
+
+  /* ============================================================
+     Reduced motion preference
+     ============================================================ */
+  @media (prefers-reduced-motion: reduce) {
+    .dtree-stage { animation: none; }
+    .dtree-option { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<!--
+  =============================================================
+  DECISION TREE WIDGET
+  =============================================================
+  This is a self-contained widget. To embed in SharePoint:
+   1. Copy this entire <div class="dtree">...</div> block AND the
+      <style> block from the head, AND the <script> block at the end.
+   2. Paste into a SharePoint Embed web part, or save as a standalone
+      HTML page and link it in an iframe.
+   3. No external dependencies — works offline.
+
+  Customisation: edit the `tree` data object in the <script> below.
+  Each node has questions and options. Each option either points to
+  another question (via `next`) or to a result (via `result`).
+  =============================================================
+-->
+
+<div class="dtree" id="dtree-widget">
+  <!-- Content rendered here by JS -->
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  // ============================================================
+  // ⚡ URL CONFIGURATION — EDIT THIS BLOCK
+  // ============================================================
+  // Paste the real URL for each document or page below, between the
+  // quote marks. Leave the empty string ('') if a link isn't ready yet —
+  // the button will still appear but won't navigate anywhere.
+  //
+  // Tip: To get a SharePoint document URL, open the file in SharePoint,
+  // click the ⋯ menu next to it, choose "Copy link", and paste the URL
+  // below. Make sure the link permission matches your audience.
+  // ============================================================
+
+  var URLS = {
+
+    // ---- Core toolkit documents ----------------------------------
+    worksheet:          '',  // Blank Improvement Worksheet (.docx)
+    workedExample:      '',  // Completed/worked example Worksheet
+    quickStarter:       '',  // Quick Starter Guide (.pptx, 4 slides)
+
+    // ---- Reference content --------------------------------------
+    faq:                '',  // FAQ document (general)
+    faqPlan:            '',  // Optional: anchored link to FAQ Plan section
+    faqDo:              '',  // Optional: anchored link to FAQ Do section
+    faqCheck:           '',  // Optional: anchored link to FAQ Check section
+    faqAct:             '',  // Optional: anchored link to FAQ Act section
+
+    // ---- Resource Guides ----------------------------------------
+    resourceGuidesHub:  '',  // Resource Guides landing page (all 7 guides)
+    planGuides:         '',  // Plan-phase Resource Guides (or same as hub)
+    testPlanGuide:      '',  // Test Plan Resource Guide
+    reviewResultsGuide: '',  // Review Results Resource Guide
+    decisionsGuide:     '',  // Decisions & Benefits Resource Guide
+    downtimeGuide:      '',  // DOWNTIME Waste Identification guide
+    dataCollection:     '',  // Basic Data Collection Sheet
+
+    // ---- Other ---------------------------------------------------
+    pbtBooking:         '',  // Booking page or mailto for PBT (Natalie/Deanne)
+    quarterlyShowcase:  ''   // Quarterly Showcase info page
+
+  };
+
+  // ============================================================
+  // DECISION TREE DATA
+  // ============================================================
+  // Each question has an id, title, optional help text, and options.
+  // Each option either has `next` (id of next question) or `result` (id of result).
+  // Each result has a variant (lead | sponsor | warn), title, why, and actions.
+  //
+  // Actions reference URLS by name (e.g., href: URLS.worksheet).
+  // Footnotes use {{name}} placeholders (e.g., {{pbtBooking}}) which are
+  // substituted at render time from the URLS config above.
+  // ============================================================
+
+  var tree = {
+    questions: {
+      q1: {
+        title: 'Where are you up to?',
+        help: 'Pick the closest match.',
+        options: [
+          {
+            title: 'This is my first one \u2014 I\u2019m new to this',
+            desc: 'I haven\u2019t run a small-scale improvement before.',
+            result: 'r-lead-new'
+          },
+          {
+            title: 'I\u2019m ready to start \u2014 I know roughly what to do',
+            desc: 'I\u2019ve done one before or had a kickoff with my manager / PBT.',
+            result: 'r-lead-ready'
+          },
+          {
+            title: 'I\u2019m mid-cycle and stuck on something',
+            desc: 'I\u2019ve started but I\u2019m not sure how to handle a specific part.',
+            next: 'q3-stuck'
+          },
+          {
+            title: 'I\u2019m finished \u2014 I need to wrap up and report',
+            desc: 'My cycle is done; I want to record the result and decide next steps.',
+            result: 'r-lead-wrapup'
+          }
+        ]
+      },
+
+      // Mid-cycle stuck sub-branch
+      'q3-stuck': {
+        title: 'Which phase are you stuck on?',
+        help: 'Each phase has a Resource Guide if you want more depth.',
+        options: [
+          {
+            title: 'Plan \u2014 defining the problem, target, or root cause',
+            desc: 'Panels 1-4 of the worksheet.',
+            result: 'r-stuck-plan'
+          },
+          {
+            title: 'Do \u2014 running the test, capturing data',
+            desc: 'Panel 5 of the worksheet.',
+            result: 'r-stuck-do'
+          },
+          {
+            title: 'Check \u2014 interpreting results',
+            desc: 'Panel 6 of the worksheet.',
+            result: 'r-stuck-check'
+          },
+          {
+            title: 'Act \u2014 deciding to adopt, adjust, or stop',
+            desc: 'Panel 7 of the worksheet.',
+            result: 'r-stuck-act'
+          },
+          {
+            title: 'Not a specific phase \u2014 something else',
+            desc: 'My team isn\u2019t engaged, my scope is creeping, I want a sense check.',
+            result: 'r-stuck-other'
+          }
+        ]
+      },
+
+      // Sub-question: which PDCA phase user is stuck on
+      // (kept in toolkit version since users on this page may be mid-cycle)
+    },
+
+    results: {
+      // Initiative Lead - first timer
+      'r-lead-new': {
+        variant: 'lead',
+        eyebrow: 'For Initiative Leads (first time)',
+        title: 'Start with the Quick Starter Guide, then open the Worksheet',
+        why: 'The <strong>Quick Starter Guide</strong> (4 slides) gives you the shape of the cycle: what it is, what you\u2019ll do, and what to expect. Once that lands, open the <strong>Improvement Worksheet</strong> and start writing. The prompts in each panel will walk you through.',
+        actions: [
+          { type: 'primary', label: 'Open the Quick Starter Guide', href: URLS.quickStarter },
+          { type: 'secondary', label: 'Open the blank Worksheet', href: URLS.worksheet }
+        ],
+        footnote: '<strong>Tip:</strong> Look at the <a href="{{workedExample}}">worked example</a> to see what a completed cycle looks like before you start your own.'
+      },
+
+      // Initiative Lead - ready
+      'r-lead-ready': {
+        variant: 'lead',
+        eyebrow: 'For Initiative Leads',
+        title: 'Open the Improvement Worksheet and start writing',
+        why: 'The Worksheet is the one document you\u2019ll work from end to end. <strong>Seven panels, one page</strong>, with prompts in each. About 4-6 hours of work across 2-3 weeks. Each panel points to a Resource Guide if you get stuck.',
+        actions: [
+          { type: 'primary', label: 'Open the blank Worksheet', href: URLS.worksheet },
+          { type: 'secondary', label: 'See a worked example', href: URLS.workedExample }
+        ],
+        footnote: '<strong>Also useful:</strong> the <a href="{{faq}}">FAQ</a> for the practical "is this normal?" questions, and the <a href="{{resourceGuidesHub}}">Resource Guides</a> for methodology depth.'
+      },
+
+      // Initiative Lead - stuck on Plan
+      'r-stuck-plan': {
+        variant: 'lead',
+        eyebrow: 'Stuck \u2014 Plan phase',
+        title: 'Open the Plan Resource Guides',
+        why: 'The Plan phase covers Panels 1-4: <strong>Problem statement, Target outcome, Root cause, Identify solutions</strong>. Each panel has a dedicated Resource Guide with examples and step-by-step prompts. The DOWNTIME guide is useful before root cause analysis if your problem feels vague.',
+        actions: [
+          { type: 'primary', label: 'Open the Plan Resource Guides', href: URLS.planGuides },
+          { type: 'secondary', label: 'DOWNTIME Waste Identification', href: URLS.downtimeGuide }
+        ],
+        footnote: 'Plan workshop guide also available if you want to do this with your team.   <a href="{{faqPlan}}">FAQ: Plan phase questions</a>'
+      },
+
+      // Initiative Lead - stuck on Do
+      'r-stuck-do': {
+        variant: 'lead',
+        eyebrow: 'Stuck \u2014 Do phase',
+        title: 'Open the Test Plan guide and Data Collection Sheet',
+        why: 'The Do phase is about running a small, safe test and capturing what happens. The <strong>Test Plan Resource Guide</strong> covers how to scope and run the test; the <strong>Basic Data Collection Sheet</strong> is a 5-minute-a-day tool for before/after measurements.',
+        actions: [
+          { type: 'primary', label: 'Open the Test Plan guide', href: URLS.testPlanGuide },
+          { type: 'secondary', label: 'Basic Data Collection Sheet', href: URLS.dataCollection }
+        ],
+        footnote: '<a href="{{faqDo}}">FAQ: Do phase questions</a> covers \u201Cwhat if the change doesn\u2019t work mid-test?\u201D and similar.'
+      },
+
+      // Initiative Lead - stuck on Check
+      'r-stuck-check': {
+        variant: 'lead',
+        eyebrow: 'Stuck \u2014 Check phase',
+        title: 'Open the Review Results guide',
+        why: 'The Check phase is about comparing your result to your target and being honest about what happened. The <strong>Review Results Resource Guide</strong> covers how to interpret your data, what to do with inconclusive results, and how to handle qualitative feedback.',
+        actions: [
+          { type: 'primary', label: 'Open the Review Results guide', href: URLS.reviewResultsGuide }
+        ],
+        footnote: '<a href="{{faqCheck}}">FAQ: Check phase questions</a> \u2014 \u201Cwhat if the result is worse than baseline?\u201D and other awkward situations.'
+      },
+
+      // Initiative Lead - stuck on Act
+      'r-stuck-act': {
+        variant: 'lead',
+        eyebrow: 'Stuck \u2014 Act phase',
+        title: 'Open the Decisions & Benefits guide',
+        why: 'The Act phase is about deciding what to do next \u2014 <strong>adopt, adjust & re-test, or stop</strong> \u2014 and capturing the benefit. The Resource Guide walks through how to make the call and what \u201Cadopt\u201D actually means in practice (it\u2019s more than just \u201Ckeep doing it\u201D).',
+        actions: [
+          { type: 'primary', label: 'Open the Decisions & Benefits guide', href: URLS.decisionsGuide }
+        ],
+        footnote: '<a href="{{faqAct}}">FAQ: Act phase questions</a> covers \u201Chow do I decide between adopt and adjust?\u201D'
+      },
+
+      // Initiative Lead - stuck other
+      'r-stuck-other': {
+        variant: 'warn',
+        eyebrow: 'Stuck \u2014 something else',
+        title: 'Talk to PBT or check the FAQ',
+        why: 'Issues like team disengagement, scope creep, escalation timing, or just wanting a sense check are best handled in conversation. The <strong>FAQ</strong> has a \u201CWhen to ask for help\u201D section that may cover it; if not, a 30-minute chat with PBT is usually faster than reading.',
+        actions: [
+          { type: 'primary', label: 'Read the FAQ', href: URLS.faq },
+          { type: 'secondary', label: 'Contact PBT', href: URLS.pbtBooking }
+        ],
+        footnote: 'PBT contacts: Natalie Gray or Deanne Roze.'
+      },
+
+      // Initiative Lead - wrapping up
+      'r-lead-wrapup': {
+        variant: 'lead',
+        eyebrow: 'For Initiative Leads (wrapping up)',
+        title: 'Finalise the Worksheet and bring it to your sponsor',
+        why: 'Fill in Panel 6 (<strong>Results</strong>) and Panel 7 (<strong>Decisions & benefits</strong>) on your Worksheet. Tick the outcome and decision boxes. Bring the completed Worksheet to your sponsor for sign-off \u2014 this is the second of the two conversations agreed in the Delegation Brief.',
+        actions: [
+          { type: 'primary', label: 'Open the Decisions & Benefits guide', href: URLS.decisionsGuide },
+          { type: 'secondary', label: 'See a completed Worksheet', href: URLS.workedExample }
+        ],
+        footnote: 'If the result is interesting to other teams, ask your sponsor about presenting at the next <a href="{{quarterlyShowcase}}">Quarterly Showcase</a>.'
+      }
+    }
+  };
+
+  // Total questions in the longest path (for progress indicator).
+  // Longest path: q1 (Where are you up to?) \u2192 q3-stuck \u2192 result, so 2 questions.
+  var MAX_QUESTIONS = 2;
+
+  // ============================================================
+  // STATE
+  // ============================================================
+  var state = {
+    history: [],     // stack of question ids we've visited
+    current: 'q1',   // current question id (or result id if showing a result)
+    showingResult: false
+  };
+
+  // ============================================================
+  // RENDER
+  // ============================================================
+  var widget = document.getElementById('dtree-widget');
+
+  function render() {
+    var html = '';
+
+    // Header
+    html += '<div class="dtree-header">';
+    html += '<div class="dtree-eyebrow">PDCA Toolkit</div>';
+    html += '<h1 class="dtree-title">What do you need from the toolkit?</h1>';
+    html += '<p class="dtree-lede">A couple of quick questions to point you at the right document or guide.</p>';
+    html += '</div>';
+
+    // Progress strip
+    var progressLabel = '';
+    if (state.showingResult) {
+      progressLabel = 'Recommendation';
+    } else {
+      var stepNum = state.history.length + 1;
+      progressLabel = 'Question ' + stepNum + ' of up to ' + MAX_QUESTIONS;
+    }
+    html += '<div class="dtree-progress">';
+    html += '<span class="dtree-progress-label">' + progressLabel + '</span>';
+    html += '<button class="dtree-restart' + (state.history.length > 0 || state.showingResult ? ' visible' : '') + '" id="dtree-restart-btn">Start over</button>';
+    html += '</div>';
+
+    // Question or result
+    html += '<div class="dtree-stage" key="' + state.current + '">';
+    if (state.showingResult) {
+      html += renderResult(tree.results[state.current]);
+    } else {
+      html += renderQuestion(tree.questions[state.current]);
+    }
+    html += '</div>';
+
+    // Back link
+    if (state.history.length > 0) {
+      html += '<button class="dtree-back" id="dtree-back-btn">Back to previous question</button>';
+    }
+
+    widget.innerHTML = html;
+    attachListeners();
+  }
+
+  function renderQuestion(q) {
+    var html = '<div class="dtree-question">';
+    html += '<h2 class="dtree-q-title">' + escapeHtml(q.title) + '</h2>';
+    if (q.help) {
+      html += '<p class="dtree-q-help">' + escapeHtml(q.help) + '</p>';
+    }
+    html += '<div class="dtree-options">';
+    q.options.forEach(function(opt, idx) {
+      html += '<button class="dtree-option" data-option-idx="' + idx + '">';
+      html += '<span class="dtree-option-text">';
+      html += '<span class="dtree-option-title">' + escapeHtml(opt.title) + '</span>';
+      if (opt.desc) {
+        html += '<span class="dtree-option-desc">' + escapeHtml(opt.desc) + '</span>';
+      }
+      html += '</span>';
+      html += '<span class="dtree-option-arrow">\u203A</span>';
+      html += '</button>';
+    });
+    html += '</div>';
+    html += '</div>';
+    return html;
+  }
+
+  function renderResult(r) {
+    var variantClass = 'variant-' + (r.variant || 'lead');
+    var html = '<div class="dtree-result ' + variantClass + '">';
+    html += '<div class="dtree-result-eyebrow">' + escapeHtml(r.eyebrow) + '</div>';
+    html += '<h2 class="dtree-result-title">' + escapeHtml(r.title) + '</h2>';
+    html += '<p class="dtree-result-why">' + r.why + '</p>';  // why allows HTML (strong tags)
+    html += '<div class="dtree-result-actions">';
+    r.actions.forEach(function(action) {
+      var btnClass = action.type === 'primary' ? 'dtree-btn-primary' : 'dtree-btn-secondary';
+      var href = resolveHref(action.href);
+      html += '<a href="' + escapeAttr(href) + '" class="' + btnClass + '" target="_blank" rel="noopener">' + escapeHtml(action.label) + '</a>';
+    });
+    html += '</div>';
+    if (r.footnote) {
+      html += '<div class="dtree-result-footnote">' + resolveFootnote(r.footnote) + '</div>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  // Resolve an href value from the URLS config.
+  // Empty strings fall back to '#' so the button still renders but doesn't navigate.
+  function resolveHref(href) {
+    if (href === undefined || href === null || href === '') return '#';
+    return href;
+  }
+
+  // Substitute {{urlName}} placeholders in footnote strings with values from URLS.
+  // Falls back to '#' if a key is missing or empty.
+  function resolveFootnote(footnote) {
+    return footnote.replace(/\{\{(\w+)\}\}/g, function(match, key) {
+      var url = URLS[key];
+      if (url === undefined || url === null || url === '') return '#';
+      return url;
+    });
+  }
+
+  // ============================================================
+  // EVENTS
+  // ============================================================
+  function attachListeners() {
+    var optionButtons = widget.querySelectorAll('.dtree-option');
+    optionButtons.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var idx = parseInt(btn.getAttribute('data-option-idx'), 10);
+        var currentQ = tree.questions[state.current];
+        if (!currentQ) return;
+        var picked = currentQ.options[idx];
+        state.history.push(state.current);
+        if (picked.next) {
+          state.current = picked.next;
+          state.showingResult = false;
+        } else if (picked.result) {
+          state.current = picked.result;
+          state.showingResult = true;
+        }
+        render();
+        scrollToTop();
+      });
+    });
+
+    var backBtn = document.getElementById('dtree-back-btn');
+    if (backBtn) {
+      backBtn.addEventListener('click', function() {
+        if (state.history.length === 0) return;
+        state.current = state.history.pop();
+        state.showingResult = false;
+        render();
+        scrollToTop();
+      });
+    }
+
+    var restartBtn = document.getElementById('dtree-restart-btn');
+    if (restartBtn) {
+      restartBtn.addEventListener('click', function() {
+        state.history = [];
+        state.current = 'q1';
+        state.showingResult = false;
+        render();
+        scrollToTop();
+      });
+    }
+  }
+
+  // ============================================================
+  // UTILITIES
+  // ============================================================
+  function escapeHtml(str) {
+    if (str === undefined || str === null) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+  function escapeAttr(str) {
+    if (str === undefined || str === null) return '';
+    return String(str).replace(/"/g, '&quot;');
+  }
+  function scrollToTop() {
+    // Smooth-scroll the widget into view (helpful in SharePoint where the page might be long)
+    try {
+      widget.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (e) {
+      // Fallback for older browsers
+      widget.scrollIntoView();
+    }
+  }
+
+  // Kick off
+  render();
+})();
+</script>
+
+</body>
+</html>

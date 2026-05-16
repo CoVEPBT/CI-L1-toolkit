@@ -7,13 +7,31 @@ Static toolkit hosted on **GitHub Pages**, embedded into SharePoint via the
 
 ```
 CI-L1-toolkit/
-├── index.html                       ← Toolkit landing page
+├── index.html                       ← Toolkit landing page (lists all trees)
 ├── tools/
-│   └── decision-tree/
-│       └── index.html               ← Decision tree
+│   ├── dt-landing/
+│   │   └── index.html               ← "Continuous Improvement at CoVE"
+│   ├── dt-sponsor/
+│   │   └── index.html               ← "Sponsoring an improvement"
+│   └── dt-toolkit/
+│       └── index.html               ← "PDCA Toolkit"
 ├── README.md
 └── .gitignore
 ```
+
+Each decision tree lives in its own folder so it can be linked or embedded
+independently, and so it's easy to add more tools later.
+
+## Live URLs
+
+After GitHub Pages is enabled (see below), the trees are live at:
+
+| Tree | URL |
+|---|---|
+| Landing | `https://<your-username>.github.io/CI-L1-toolkit/tools/dt-landing/` |
+| Sponsor | `https://<your-username>.github.io/CI-L1-toolkit/tools/dt-sponsor/` |
+| PDCA toolkit | `https://<your-username>.github.io/CI-L1-toolkit/tools/dt-toolkit/` |
+| Index of all | `https://<your-username>.github.io/CI-L1-toolkit/` |
 
 ## One-time setup
 
@@ -30,92 +48,73 @@ git remote add origin https://github.com/<your-username>/CI-L1-toolkit.git
 git push -u origin main
 ```
 
-Replace `<your-username>` with your GitHub username (you can copy the full URL
-from your repo's GitHub page).
+Replace `<your-username>` with the username from your GitHub repo URL.
 
 ### 2. Enable GitHub Pages
 
-1. Go to your repo on GitHub: `https://github.com/<your-username>/CI-L1-toolkit`
-2. Click **Settings** (top of the repo page).
-3. In the left sidebar, click **Pages**.
-4. Under **Build and deployment → Source**, choose **Deploy from a branch**.
-5. Under **Branch**, pick **`main`** and folder **`/ (root)`**.
-6. Click **Save**.
+1. Go to your repo on GitHub.
+2. Click **Settings → Pages**.
+3. Under **Build and deployment → Source**, choose **Deploy from a branch**.
+4. Pick **`main`** and folder **`/ (root)`**, then click **Save**.
 
-Within a minute or two, GitHub will build and publish the site. The Pages
-settings page will show the live URL at the top — it looks like:
-
-```
-https://<your-username>.github.io/CI-L1-toolkit/
-```
-
-Your decision tree will be at:
-
-```
-https://<your-username>.github.io/CI-L1-toolkit/tools/decision-tree/
-```
-
-Open it in a browser to confirm before embedding.
+Within a minute or two, GitHub will publish the site. The Pages settings page
+will show your live URL at the top.
 
 ## Day-to-day workflow
 
-Every time you push to `main`, GitHub Pages rebuilds automatically — usually
-within 30-60 seconds.
-
-To make changes:
-
-1. Edit files locally.
-2. In VS Code, open the Source Control panel (`Ctrl+Shift+G`).
-3. Stage your changes (click the `+` next to each file, or stage all).
-4. Write a commit message and click the **Commit** button.
-5. Click **Sync Changes** (or **Push**) to send to GitHub.
-6. Refresh your SharePoint page to see the update (you may need Ctrl+F5).
+1. Edit a file (e.g. `tools/dt-sponsor/index.html`).
+2. In VS Code's Source Control panel (`Ctrl+Shift+G`), stage, commit, and push.
+3. GitHub Pages redeploys automatically within ~60 seconds.
+4. Hard-refresh the SharePoint page (Ctrl+F5) to see the update.
 
 ## Embed in SharePoint
 
-1. Open the SharePoint page where you want the decision tree.
-2. Click **Edit** (top-right).
-3. Click the **+** to add a new web part.
-4. Search for and pick **Embed**.
-5. Paste the URL:
-   `https://<your-username>.github.io/CI-L1-toolkit/tools/decision-tree/`
-6. Click **Republish**.
+For each tree, add a SharePoint **Embed** web part with its URL.
 
-### If the embed shows blank
+**Embed URL examples** (replace `YOUR-USERNAME`):
 
-Some tenants restrict which external domains the Embed web part can load. A
-SharePoint admin can allow GitHub Pages via:
+```
+https://YOUR-USERNAME.github.io/CI-L1-toolkit/tools/dt-landing/
+https://YOUR-USERNAME.github.io/CI-L1-toolkit/tools/dt-sponsor/
+https://YOUR-USERNAME.github.io/CI-L1-toolkit/tools/dt-toolkit/
+```
 
-**SharePoint admin centre → Settings → Pages → HTML Field Security** —
-add `*.github.io` to the allowed domains.
+If the Embed web part rejects the URL, ask a SharePoint admin to add
+`*.github.io` to allowed domains: **SharePoint admin centre → Settings →
+Pages → HTML Field Security**.
+
+### Manual iframe code (if needed)
+
+If you'd rather paste raw iframe HTML (e.g. into a Markdown web part):
+
+```html
+<iframe
+  src="https://YOUR-USERNAME.github.io/CI-L1-toolkit/tools/dt-landing/"
+  width="100%"
+  height="900"
+  style="border:0;"
+  title="Continuous Improvement at CoVE"
+  loading="lazy">
+</iframe>
+```
+
+Adjust `height` per tree if content is cut off or has too much empty space.
 
 ## Adding more tools later
 
-Create a new folder under `tools/`, add an `index.html`, then link to it from
-the main `index.html`:
-
-```
-tools/
-├── decision-tree/
-│   └── index.html
-├── 5-whys/
-│   └── index.html
-└── pdca-tracker/
-    └── index.html
-```
-
-Commit and push — GitHub Pages will redeploy automatically.
+1. Create `tools/<new-tool-name>/index.html`.
+2. Add a link to it from the main `index.html`.
+3. Commit and push - GitHub Pages redeploys automatically.
 
 ## Custom domain (optional)
 
-If you want a nicer URL like `tools.yourcompany.com.au` instead of the default
-`github.io` URL, GitHub Pages supports custom domains under
-**Settings → Pages → Custom domain**. You'll need to add a CNAME record at
-your DNS provider. Update the SharePoint Embed web part URL afterwards.
+Set up a nicer URL like `tools.yourcompany.com.au` under
+**Settings → Pages → Custom domain**. Requires a CNAME at your DNS provider.
+Update SharePoint Embed URLs afterwards.
 
 ## Notes
 
-- GitHub Pages sites are **public** — anyone with the URL can view them.
-  This is fine for general-purpose CI tools but check with your team before
-  publishing anything that exposes internal-only information.
-- HTTPS is enabled by default. You don't need to configure SSL.
+- GitHub Pages sites are **public** - anyone with the URL can view them.
+  Check with your team before publishing anything that exposes internal-only
+  information.
+- HTTPS is enabled by default.

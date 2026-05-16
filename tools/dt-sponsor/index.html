@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Small-scale improvement: what do you need?</title>
+<title>Sponsoring an improvement — what do you need?</title>
 <style>
   /* ============================================================
      CSS variables - matches the rest of the toolkit
@@ -383,108 +383,51 @@
   'use strict';
 
   // ============================================================
+  // ⚡ URL CONFIGURATION — EDIT THIS BLOCK
+  // ============================================================
+  // Paste the real URL for each document or page below, between the
+  // quote marks. Leave the empty string ('') if a link isn't ready yet —
+  // the button will still appear but won't navigate anywhere.
+  //
+  // Tip: To get a SharePoint document URL, open the file in SharePoint,
+  // click the ⋯ menu next to it, choose "Copy link", and paste the URL
+  // below. Make sure the link permission matches your audience.
+  // ============================================================
+
+  var URLS = {
+
+    // ---- For Sponsors -------------------------------------------
+    delegationBrief:    '',  // Delegation Brief (.docx)
+    managerPack:        '',  // Manager Pack slide deck
+    workedExample:      '',  // Completed/worked example Worksheet
+
+    // ---- Other ---------------------------------------------------
+    pbtBooking:         '',  // Booking page or mailto for PBT (Natalie/Deanne)
+    quarterlyShowcase:  ''   // Quarterly Showcase info page
+
+  };
+
+  // ============================================================
   // DECISION TREE DATA
   // ============================================================
   // Each question has an id, title, optional help text, and options.
   // Each option either has `next` (id of next question) or `result` (id of result).
   // Each result has a variant (lead | sponsor | warn), title, why, and actions.
   //
-  // Replace href="#" with real document/page URLs when deploying.
+  // Actions reference URLS by name (e.g., href: URLS.worksheet).
+  // Footnotes use {{name}} placeholders (e.g., {{pbtBooking}}) which are
+  // substituted at render time from the URLS config above.
   // ============================================================
 
   var tree = {
     questions: {
       q1: {
-        title: 'What brings you to the toolkit today?',
-        help: 'One quick answer to point you in the right direction.',
-        options: [
-          {
-            title: 'I want to run a small-scale improvement',
-            desc: 'I\u2019m the person doing the work \u2014 testing a change in my team.',
-            next: 'q2-lead'
-          },
-          {
-            title: 'I want to sponsor one for my team',
-            desc: 'I\u2019m a manager handing an improvement to someone in my team to run.',
-            next: 'q2-sponsor'
-          },
-          {
-            title: 'I\u2019m not sure yet \u2014 just exploring',
-            desc: 'I want to understand what this is before deciding if it\u2019s for me.',
-            result: 'r-explore'
-          }
-        ]
-      },
-
-      // Initiative Lead branch
-      'q2-lead': {
-        title: 'Where are you up to?',
-        help: 'Pick the closest match.',
-        options: [
-          {
-            title: 'This is my first one \u2014 I\u2019m new to this',
-            desc: 'I haven\u2019t run a small-scale improvement before.',
-            result: 'r-lead-new'
-          },
-          {
-            title: 'I\u2019m ready to start \u2014 I know roughly what to do',
-            desc: 'I\u2019ve done one before or had a kickoff with my manager / PBT.',
-            result: 'r-lead-ready'
-          },
-          {
-            title: 'I\u2019m mid-cycle and stuck on something',
-            desc: 'I\u2019ve started but I\u2019m not sure how to handle a specific part.',
-            next: 'q3-stuck'
-          },
-          {
-            title: 'I\u2019m finished \u2014 I need to wrap up and report',
-            desc: 'My cycle is done; I want to record the result and decide next steps.',
-            result: 'r-lead-wrapup'
-          }
-        ]
-      },
-
-      // Mid-cycle stuck sub-branch
-      'q3-stuck': {
-        title: 'Which phase are you stuck on?',
-        help: 'Each phase has a Resource Guide if you want more depth.',
-        options: [
-          {
-            title: 'Plan \u2014 defining the problem, target, or root cause',
-            desc: 'Panels 1-4 of the worksheet.',
-            result: 'r-stuck-plan'
-          },
-          {
-            title: 'Do \u2014 running the test, capturing data',
-            desc: 'Panel 5 of the worksheet.',
-            result: 'r-stuck-do'
-          },
-          {
-            title: 'Check \u2014 interpreting results',
-            desc: 'Panel 6 of the worksheet.',
-            result: 'r-stuck-check'
-          },
-          {
-            title: 'Act \u2014 deciding to adopt, adjust, or stop',
-            desc: 'Panel 7 of the worksheet.',
-            result: 'r-stuck-act'
-          },
-          {
-            title: 'Not a specific phase \u2014 something else',
-            desc: 'My team isn\u2019t engaged, my scope is creeping, I want a sense check.',
-            result: 'r-stuck-other'
-          }
-        ]
-      },
-
-      // Sponsor branch
-      'q2-sponsor': {
         title: 'What do you want to do?',
-        help: 'You can come back later for the other paths.',
+        help: 'Pick the closest match. You can come back later for the other paths.',
         options: [
           {
             title: 'Delegate an improvement to my team',
-            desc: 'I\u2019ve identified a problem; I want to hand it to someone to run.',
+            desc: 'I\u2019ve identified a problem; I want to hand it to someone in my team to run.',
             result: 'r-sponsor-delegate'
           },
           {
@@ -502,121 +445,6 @@
     },
 
     results: {
-      // Explore / not sure
-      'r-explore': {
-        variant: 'lead',
-        eyebrow: 'Start here',
-        title: 'Get a 2-minute orientation',
-        why: 'You don\u2019t need to commit. Start with the <strong>Quick Starter Guide</strong> \u2014 a 4-slide overview of what a small-scale improvement is, how long it takes, and what you\u2019d be doing. If it sounds right for you, come back and start a cycle.',
-        actions: [
-          { type: 'primary', label: 'Open the Quick Starter Guide', href: '#' },
-          { type: 'secondary', label: 'Read \u201Cwhat this isn\u2019t for\u201D', href: '#' }
-        ],
-        footnote: 'Want to talk it through? <a href="#">Book a 30-minute chat with PBT</a> \u2014 Natalie or Deanne.'
-      },
-
-      // Initiative Lead - first timer
-      'r-lead-new': {
-        variant: 'lead',
-        eyebrow: 'For Initiative Leads (first time)',
-        title: 'Start with the Quick Starter Guide, then open the Worksheet',
-        why: 'The <strong>Quick Starter Guide</strong> (4 slides) gives you the shape of the cycle: what it is, what you\u2019ll do, and what to expect. Once that lands, open the <strong>Improvement Worksheet</strong> and start writing. The prompts in each panel will walk you through.',
-        actions: [
-          { type: 'primary', label: 'Open the Quick Starter Guide', href: '#' },
-          { type: 'secondary', label: 'Open the blank Worksheet', href: '#' }
-        ],
-        footnote: '<strong>Tip:</strong> Look at the <a href="#">worked example</a> to see what a completed cycle looks like before you start your own.'
-      },
-
-      // Initiative Lead - ready
-      'r-lead-ready': {
-        variant: 'lead',
-        eyebrow: 'For Initiative Leads',
-        title: 'Open the Improvement Worksheet and start writing',
-        why: 'The Worksheet is the one document you\u2019ll work from end to end. <strong>Seven panels, one page</strong>, with prompts in each. About 4-6 hours of work across 2-3 weeks. Each panel points to a Resource Guide if you get stuck.',
-        actions: [
-          { type: 'primary', label: 'Open the blank Worksheet', href: '#' },
-          { type: 'secondary', label: 'See a worked example', href: '#' }
-        ],
-        footnote: '<strong>Also useful:</strong> the <a href="#">FAQ</a> for the practical "is this normal?" questions, and the <a href="#">Resource Guides</a> for methodology depth.'
-      },
-
-      // Initiative Lead - stuck on Plan
-      'r-stuck-plan': {
-        variant: 'lead',
-        eyebrow: 'Stuck \u2014 Plan phase',
-        title: 'Open the Plan Resource Guides',
-        why: 'The Plan phase covers Panels 1-4: <strong>Problem statement, Target outcome, Root cause, Identify solutions</strong>. Each panel has a dedicated Resource Guide with examples and step-by-step prompts. The DOWNTIME guide is useful before root cause analysis if your problem feels vague.',
-        actions: [
-          { type: 'primary', label: 'Open the Plan Resource Guides', href: '#' },
-          { type: 'secondary', label: 'DOWNTIME Waste Identification', href: '#' }
-        ],
-        footnote: 'Plan workshop guide also available if you want to do this with your team.   <a href="#">FAQ: Plan phase questions</a>'
-      },
-
-      // Initiative Lead - stuck on Do
-      'r-stuck-do': {
-        variant: 'lead',
-        eyebrow: 'Stuck \u2014 Do phase',
-        title: 'Open the Test Plan guide and Data Collection Sheet',
-        why: 'The Do phase is about running a small, safe test and capturing what happens. The <strong>Test Plan Resource Guide</strong> covers how to scope and run the test; the <strong>Basic Data Collection Sheet</strong> is a 5-minute-a-day tool for before/after measurements.',
-        actions: [
-          { type: 'primary', label: 'Open the Test Plan guide', href: '#' },
-          { type: 'secondary', label: 'Basic Data Collection Sheet', href: '#' }
-        ],
-        footnote: '<a href="#">FAQ: Do phase questions</a> covers \u201Cwhat if the change doesn\u2019t work mid-test?\u201D and similar.'
-      },
-
-      // Initiative Lead - stuck on Check
-      'r-stuck-check': {
-        variant: 'lead',
-        eyebrow: 'Stuck \u2014 Check phase',
-        title: 'Open the Review Results guide',
-        why: 'The Check phase is about comparing your result to your target and being honest about what happened. The <strong>Review Results Resource Guide</strong> covers how to interpret your data, what to do with inconclusive results, and how to handle qualitative feedback.',
-        actions: [
-          { type: 'primary', label: 'Open the Review Results guide', href: '#' }
-        ],
-        footnote: '<a href="#">FAQ: Check phase questions</a> \u2014 \u201Cwhat if the result is worse than baseline?\u201D and other awkward situations.'
-      },
-
-      // Initiative Lead - stuck on Act
-      'r-stuck-act': {
-        variant: 'lead',
-        eyebrow: 'Stuck \u2014 Act phase',
-        title: 'Open the Decisions & Benefits guide',
-        why: 'The Act phase is about deciding what to do next \u2014 <strong>adopt, adjust & re-test, or stop</strong> \u2014 and capturing the benefit. The Resource Guide walks through how to make the call and what \u201Cadopt\u201D actually means in practice (it\u2019s more than just \u201Ckeep doing it\u201D).',
-        actions: [
-          { type: 'primary', label: 'Open the Decisions & Benefits guide', href: '#' }
-        ],
-        footnote: '<a href="#">FAQ: Act phase questions</a> covers \u201Chow do I decide between adopt and adjust?\u201D'
-      },
-
-      // Initiative Lead - stuck other
-      'r-stuck-other': {
-        variant: 'warn',
-        eyebrow: 'Stuck \u2014 something else',
-        title: 'Talk to PBT or check the FAQ',
-        why: 'Issues like team disengagement, scope creep, escalation timing, or just wanting a sense check are best handled in conversation. The <strong>FAQ</strong> has a \u201CWhen to ask for help\u201D section that may cover it; if not, a 30-minute chat with PBT is usually faster than reading.',
-        actions: [
-          { type: 'primary', label: 'Read the FAQ', href: '#' },
-          { type: 'secondary', label: 'Contact PBT', href: '#' }
-        ],
-        footnote: 'PBT contacts: Natalie Gray or Deanne Roze.'
-      },
-
-      // Initiative Lead - wrapping up
-      'r-lead-wrapup': {
-        variant: 'lead',
-        eyebrow: 'For Initiative Leads (wrapping up)',
-        title: 'Finalise the Worksheet and bring it to your sponsor',
-        why: 'Fill in Panel 6 (<strong>Results</strong>) and Panel 7 (<strong>Decisions & benefits</strong>) on your Worksheet. Tick the outcome and decision boxes. Bring the completed Worksheet to your sponsor for sign-off \u2014 this is the second of the two conversations agreed in the Delegation Brief.',
-        actions: [
-          { type: 'primary', label: 'Open the Decisions & Benefits guide', href: '#' },
-          { type: 'secondary', label: 'See a completed Worksheet', href: '#' }
-        ],
-        footnote: 'If the result is interesting to other teams, ask your sponsor about presenting at the next <a href="#">Quarterly Showcase</a>.'
-      },
-
       // Sponsor - delegate
       'r-sponsor-delegate': {
         variant: 'sponsor',
@@ -624,8 +452,8 @@
         title: 'Use the Delegation Brief',
         why: 'The <strong>Delegation Brief</strong> is a one-page Word doc you fill in with your Initiative Lead. It captures the problem, scope, what \u201Cdone\u201D looks like, and any constraints. Takes about 5 minutes. They take it into the Worksheet from there.',
         actions: [
-          { type: 'primary', label: 'Download the Delegation Brief', href: '#' },
-          { type: 'secondary', label: 'Read the Manager Pack', href: '#' }
+          { type: 'primary', label: 'Download the Delegation Brief', href: URLS.delegationBrief },
+          { type: 'secondary', label: 'Read the Manager Pack', href: URLS.managerPack }
         ],
         footnote: '<strong>Your commitment:</strong> Two short conversations per initiative \u2014 one to delegate, one to review. The Initiative Lead runs everything in between.'
       },
@@ -637,10 +465,10 @@
         title: 'Read the Manager Pack',
         why: 'The <strong>Manager Pack</strong> is a short briefing on what sponsoring actually involves \u2014 what your role is, what your Initiative Lead does, and how the cycle runs. Read once, refer back when needed.',
         actions: [
-          { type: 'primary', label: 'Open the Manager Pack', href: '#' },
-          { type: 'secondary', label: 'See a worked example', href: '#' }
+          { type: 'primary', label: 'Open the Manager Pack', href: URLS.managerPack },
+          { type: 'secondary', label: 'See a worked example', href: URLS.workedExample }
         ],
-        footnote: 'When you\u2019re ready to delegate, the <a href="#">Delegation Brief</a> is the tool for handing the work to your Initiative Lead.'
+        footnote: 'When you\u2019re ready to delegate, the <a href="{{delegationBrief}}">Delegation Brief</a> is the tool for handing the work to your Initiative Lead.'
       },
 
       // Sponsor - review
@@ -650,16 +478,16 @@
         title: 'Review the Worksheet and confirm the decision',
         why: 'Your Initiative Lead will bring you a completed <strong>Improvement Worksheet</strong>. Review Panels 6 (Results) and 7 (Decisions & benefits). Confirm the call \u2014 adopt, adjust, or stop \u2014 and sign off. About 15 minutes.',
         actions: [
-          { type: 'primary', label: 'See what a completed Worksheet looks like', href: '#' }
+          { type: 'primary', label: 'See what a completed Worksheet looks like', href: URLS.workedExample }
         ],
-        footnote: 'If the result is interesting to other teams, encourage your Lead to present at the next <a href="#">Quarterly Showcase</a>.'
+        footnote: 'If the result is interesting to other teams, encourage your Lead to present at the next <a href="{{quarterlyShowcase}}">Quarterly Showcase</a>.'
       }
     }
   };
 
   // Total questions in the longest path (for progress indicator).
-  // Longest path: q1 \u2192 q2-lead \u2192 q3-stuck \u2192 result, so 3 questions.
-  var MAX_QUESTIONS = 3;
+  // Sponsor flow has a single question, so longest path is 1.
+  var MAX_QUESTIONS = 1;
 
   // ============================================================
   // STATE
@@ -680,15 +508,17 @@
 
     // Header
     html += '<div class="dtree-header">';
-    html += '<div class="dtree-eyebrow">Small-scale improvement toolkit</div>';
-    html += '<h1 class="dtree-title">What do you need from the toolkit?</h1>';
-    html += '<p class="dtree-lede">Answer a couple of quick questions and we\u2019ll point you to the right place to start.</p>';
+    html += '<div class="dtree-eyebrow">Sponsoring an improvement</div>';
+    html += '<h1 class="dtree-title">What do you need?</h1>';
+    html += '<p class="dtree-lede">Pick the path that fits where you are with your team\u2019s improvement.</p>';
     html += '</div>';
 
     // Progress strip
     var progressLabel = '';
     if (state.showingResult) {
       progressLabel = 'Recommendation';
+    } else if (MAX_QUESTIONS <= 1) {
+      progressLabel = 'Pick one';
     } else {
       var stepNum = state.history.length + 1;
       progressLabel = 'Question ' + stepNum + ' of up to ' + MAX_QUESTIONS;
@@ -748,14 +578,32 @@
     html += '<div class="dtree-result-actions">';
     r.actions.forEach(function(action) {
       var btnClass = action.type === 'primary' ? 'dtree-btn-primary' : 'dtree-btn-secondary';
-      html += '<a href="' + escapeAttr(action.href) + '" class="' + btnClass + '" target="_blank" rel="noopener">' + escapeHtml(action.label) + '</a>';
+      var href = resolveHref(action.href);
+      html += '<a href="' + escapeAttr(href) + '" class="' + btnClass + '" target="_blank" rel="noopener">' + escapeHtml(action.label) + '</a>';
     });
     html += '</div>';
     if (r.footnote) {
-      html += '<div class="dtree-result-footnote">' + r.footnote + '</div>';
+      html += '<div class="dtree-result-footnote">' + resolveFootnote(r.footnote) + '</div>';
     }
     html += '</div>';
     return html;
+  }
+
+  // Resolve an href value from the URLS config.
+  // Empty strings fall back to '#' so the button still renders but doesn't navigate.
+  function resolveHref(href) {
+    if (href === undefined || href === null || href === '') return '#';
+    return href;
+  }
+
+  // Substitute {{urlName}} placeholders in footnote strings with values from URLS.
+  // Falls back to '#' if a key is missing or empty.
+  function resolveFootnote(footnote) {
+    return footnote.replace(/\{\{(\w+)\}\}/g, function(match, key) {
+      var url = URLS[key];
+      if (url === undefined || url === null || url === '') return '#';
+      return url;
+    });
   }
 
   // ============================================================
