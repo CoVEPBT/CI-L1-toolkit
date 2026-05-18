@@ -115,7 +115,7 @@
     background: var(--bg-tint);
   }
   .dtree-restart.visible { display: inline-block; }
-  .dtree-restart::before { content: '↺  '; }
+  .dtree-restart::before { content: '\21BA  '; }
 
   /* ============================================================
      Question card
@@ -173,15 +173,15 @@
     flex: 1;
   }
   .dtree-option-title {
-    display: block;
     font-weight: 600;
     color: var(--rmit-navy);
-    margin-bottom: 4px;
+    margin-bottom: 2px;
+    display: block;
   }
   .dtree-option-desc {
-    display: block;
     font-size: 13px;
     color: var(--ink-muted);
+    display: block;
   }
   .dtree-option-arrow {
     color: var(--ink-muted);
@@ -206,7 +206,7 @@
     margin-top: 16px;
     text-decoration: none;
   }
-  .dtree-back::before { content: '←  '; }
+  .dtree-back::before { content: '\2190  '; }
   .dtree-back:hover { color: var(--rmit-navy); }
   .dtree-back.hidden { display: none; }
 
@@ -267,7 +267,7 @@
     transition: background 0.12s;
   }
   .dtree-btn-primary:hover { background: var(--rmit-red-hover); }
-  .dtree-btn-primary::after { content: ' →'; }
+  .dtree-btn-primary::after { content: ' \2192'; }
   .dtree-btn-secondary {
     background: #fff;
     color: var(--rmit-navy);
@@ -359,18 +359,14 @@
 
 <!--
   =============================================================
-  DECISION TREE WIDGET
+  PDCA TOOLKIT DECISION TREE WIDGET
   =============================================================
-  This is a self-contained widget. To embed in SharePoint:
-   1. Copy this entire <div class="dtree">...</div> block AND the
-      <style> block from the head, AND the <script> block at the end.
-   2. Paste into a SharePoint Embed web part, or save as a standalone
-      HTML page and link it in an iframe.
-   3. No external dependencies — works offline.
+  Embed in the PDCA Toolkit SharePoint page via the Embed web part,
+  or save as a standalone HTML page and link via iframe.
 
-  Customisation: edit the `tree` data object in the <script> below.
-  Each node has questions and options. Each option either points to
-  another question (via `next`) or to a result (via `result`).
+  No external dependencies. To update URLs, edit the URLS config
+  block at the top of the <script> below. To update tree content,
+  edit the `tree` data object further down.
   =============================================================
 -->
 
@@ -383,43 +379,59 @@
   'use strict';
 
   // ============================================================
-  // ⚡ URL CONFIGURATION — EDIT THIS BLOCK
+  // URL CONFIG
   // ============================================================
-  // Paste the real URL for each document or page below, between the
-  // quote marks. Leave the empty string ('') if a link isn't ready yet —
-  // the button will still appear but won't navigate anywhere.
-  //
-  // Tip: To get a SharePoint document URL, open the file in SharePoint,
-  // click the ⋯ menu next to it, choose "Copy link", and paste the URL
-  // below. Make sure the link permission matches your audience.
+  // All URLs used by the decision tree, in one place.
+  // To update a destination, change the value here \u2014 the tree picks
+  // it up wherever it's referenced.
   // ============================================================
 
   var URLS = {
 
     // ---- Core toolkit documents ----------------------------------
-    worksheet:          '',  // Blank Improvement Worksheet (.docx)
-    workedExample:      '',  // Completed/worked example Worksheet
-    quickStarter:       '',  // Quick Starter Guide (.pptx, 4 slides)
+    worksheet:          'https://rmiteduau.sharepoint.com/:w:/s/CoVEContinuousImprovement/IQBvlSZLjeDbTYvyIFqfULLRAZt6AY_PEuGC6FiNRHG7B28',
+    workedExample:      'https://rmiteduau.sharepoint.com/:b:/s/CoVEContinuousImprovement/IQDar09FN-yNS4-NJ6XSWcZxAcYZekTDuoXnynQs8dD5n5E',
+    quickStarter:       'https://rmiteduau.sharepoint.com/:b:/s/CoVEContinuousImprovement/IQAIgp1wepRSS78ZUrT2mDwjAW-VVKKHUthDbvbRGt9NW7c',  // PDF
 
-    // ---- Reference content --------------------------------------
-    faq:                '',  // FAQ document (general)
-    faqPlan:            '',  // Optional: anchored link to FAQ Plan section
-    faqDo:              '',  // Optional: anchored link to FAQ Do section
-    faqCheck:           '',  // Optional: anchored link to FAQ Check section
-    faqAct:             '',  // Optional: anchored link to FAQ Act section
+    // ---- FAQ (SharePoint page with phase anchors) ---------------
+    faq:                'https://rmiteduau.sharepoint.com/sites/CoVEContinuousImprovement/SitePages/Continuous-Improvement-L1-FAQ.aspx',
+    faqPlan:            'https://rmiteduau.sharepoint.com/sites/CoVEContinuousImprovement/SitePages/Continuous-Improvement-L1-FAQ.aspx#plan-phase',
+    faqDo:              'https://rmiteduau.sharepoint.com/sites/CoVEContinuousImprovement/SitePages/Continuous-Improvement-L1-FAQ.aspx#do-phase',
+    faqCheck:           'https://rmiteduau.sharepoint.com/sites/CoVEContinuousImprovement/SitePages/Continuous-Improvement-L1-FAQ.aspx#check-phase',
+    faqAct:             'https://rmiteduau.sharepoint.com/sites/CoVEContinuousImprovement/SitePages/Continuous-Improvement-L1-FAQ.aspx#act-phase',
 
-    // ---- Resource Guides ----------------------------------------
-    resourceGuidesHub:  '',  // Resource Guides landing page (all 7 guides)
-    planGuides:         '',  // Plan-phase Resource Guides (or same as hub)
-    testPlanGuide:      '',  // Test Plan Resource Guide
-    reviewResultsGuide: '',  // Review Results Resource Guide
-    decisionsGuide:     '',  // Decisions & Benefits Resource Guide
-    downtimeGuide:      '',  // DOWNTIME Waste Identification guide
-    dataCollection:     '',  // Basic Data Collection Sheet
+    // ---- Resource Library (was: Resource Guides Hub) ------------
+    // Points to the Resource Library folder containing:
+    //   - Quick Starter Guide
+    //   - Run a Workshop Guide
+    //   - Sponsor Delegation Brief
+    //   - Waste Identification
+    //   - subfolder: Improvement Worksheet Guides
+    resourceGuidesHub:  'https://rmiteduau.sharepoint.com/:f:/s/CoVEContinuousImprovement/IgDUGcVhteFKQKTjzPjhfZ5NAf8zhJq7YZ2Nkg_vTdY2x9Q',
 
-    // ---- Other ---------------------------------------------------
-    pbtBooking:         '',  // Booking page or mailto for PBT (Natalie/Deanne)
-    quarterlyShowcase:  ''   // Quarterly Showcase info page
+    // ---- Plan-phase Improvement Worksheet Guides ----------------
+    // Individual files in the "Improvement Worksheet Guides" folder.
+    // Each covers one Plan panel from the Worksheet.
+    problemDefinitionGuide: 'https://rmiteduau.sharepoint.com/:w:/s/CoVEContinuousImprovement/IQCIFtSrKtd_S5B5cukrKw8GAdYtNd0i2HMP8p74-RGSGow',   // Panel 1: Problem statement
+    smartTargetGuide:       'https://rmiteduau.sharepoint.com/:w:/s/CoVEContinuousImprovement/IQAx2hKTtAudR52yAFXWxPw9AaimqIA9eeX91SyuTgGouL8',   // Panel 2: Target outcome (SMART)
+    rootCauseGuide:         'https://rmiteduau.sharepoint.com/:w:/s/CoVEContinuousImprovement/IQAfuFSTpSBxSIbEOMaDq0TCAdEz6t3oQ8g2Qj131vo1wOc',   // Panel 3: Root cause
+    identifySolutionsGuide: 'https://rmiteduau.sharepoint.com/:w:/s/CoVEContinuousImprovement/IQDal8YAx76dRLQPtb5xTYRYAZF7ysoZ5MkShqj4lBtHicg',   // Panel 4: Identify solutions
+
+    // ---- Do / Check / Act guides -------------------------------
+    testPlanGuide:      'https://rmiteduau.sharepoint.com/:w:/s/CoVEContinuousImprovement/IQBSJbo_DM_sSr0OmQvj3hdnAQ-y_8Q1WtY7QGZKrNPjGIo',
+    reviewResultsGuide: 'https://rmiteduau.sharepoint.com/:w:/s/CoVEContinuousImprovement/IQB2HPI_0eS5TKFmeRYCAIzAAcGtgjNtkQ4BjNsZJIAv04c',
+    decisionsGuide:     'https://rmiteduau.sharepoint.com/:w:/s/CoVEContinuousImprovement/IQCY4mUH2xwdTJxIEUCdZ9vGATMuZVaE0Y1ZO4Ho65X_LUw',
+    downtimeGuide:      'https://rmiteduau.sharepoint.com/:w:/s/CoVEContinuousImprovement/IQCjNs-mmVaWRLJovq87SkvwAYN2K3P8sQYOr0MAGUFlpGQ',
+    dataCollection:     'https://rmiteduau.sharepoint.com/:w:/s/CoVEContinuousImprovement/IQCWSArETEomR7MjcBsLSbUBAfM3rGtXVN9aW2x2BKE33II',
+
+    // ---- Other --------------------------------------------------
+    pbtBooking:         'mailto:ve.pmo@rmit.edu.au'
+
+    // ---- Commented out: Quarterly Showcase ----------------------
+    // The Quarterly Showcase has been temporarily removed from the
+    // decision tree. To restore, uncomment the line below AND
+    // restore the showcase references in the result footnotes.
+    // ,quarterlyShowcase: ''
 
   };
 
@@ -464,7 +476,7 @@
         ]
       },
 
-      // Mid-cycle stuck sub-branch
+      // Sub-question: which PDCA phase the user is stuck on
       'q3-stuck': {
         title: 'Which phase are you stuck on?',
         help: 'Each phase has a Resource Guide if you want more depth.',
@@ -495,19 +507,17 @@
             result: 'r-stuck-other'
           }
         ]
-      },
-
-      // Sub-question: which PDCA phase user is stuck on
-      // (kept in toolkit version since users on this page may be mid-cycle)
+      }
     },
 
     results: {
+
       // Initiative Lead - first timer
       'r-lead-new': {
         variant: 'lead',
         eyebrow: 'For Initiative Leads (first time)',
         title: 'Start with the Quick Starter Guide, then open the Worksheet',
-        why: 'The <strong>Quick Starter Guide</strong> (4 slides) gives you the shape of the cycle: what it is, what you\u2019ll do, and what to expect. Once that lands, open the <strong>Improvement Worksheet</strong> and start writing. The prompts in each panel will walk you through.',
+        why: 'The <strong>Quick Starter Guide</strong> (PDF) gives you the shape of the cycle: what it is, what you\u2019ll do, and what to expect. Once that lands, open the <strong>Improvement Worksheet</strong> and start writing. The prompts in each panel will walk you through.',
         actions: [
           { type: 'primary', label: 'Open the Quick Starter Guide', href: URLS.quickStarter },
           { type: 'secondary', label: 'Open the blank Worksheet', href: URLS.worksheet }
@@ -525,20 +535,26 @@
           { type: 'primary', label: 'Open the blank Worksheet', href: URLS.worksheet },
           { type: 'secondary', label: 'See a worked example', href: URLS.workedExample }
         ],
-        footnote: '<strong>Also useful:</strong> the <a href="{{faq}}">FAQ</a> for the practical "is this normal?" questions, and the <a href="{{resourceGuidesHub}}">Resource Guides</a> for methodology depth.'
+        footnote: '<strong>Also useful:</strong> the <a href="{{faq}}">FAQ</a> for the practical "is this normal?" questions, and the <a href="{{resourceGuidesHub}}">Resource Library</a> for methodology depth.'
       },
 
       // Initiative Lead - stuck on Plan
+      // Primary: the Resource Library (where all Plan guides live)
+      // Secondary: each individual Plan-phase guide as a quick jump
       'r-stuck-plan': {
         variant: 'lead',
         eyebrow: 'Stuck \u2014 Plan phase',
         title: 'Open the Plan Resource Guides',
-        why: 'The Plan phase covers Panels 1-4: <strong>Problem statement, Target outcome, Root cause, Identify solutions</strong>. Each panel has a dedicated Resource Guide with examples and step-by-step prompts. The DOWNTIME guide is useful before root cause analysis if your problem feels vague.',
+        why: 'The Plan phase covers Panels 1-4: <strong>Problem statement, Target outcome, Root cause, Identify solutions</strong>. Each panel has a dedicated guide with examples and step-by-step prompts. If your problem feels vague, the DOWNTIME guide is useful before root cause analysis.',
         actions: [
-          { type: 'primary', label: 'Open the Plan Resource Guides', href: URLS.planGuides },
+          { type: 'primary', label: 'Open the Resource Library', href: URLS.resourceGuidesHub },
+          { type: 'secondary', label: 'Problem statement guide', href: URLS.problemDefinitionGuide },
+          { type: 'secondary', label: 'SMART target guide', href: URLS.smartTargetGuide },
+          { type: 'secondary', label: 'Root cause guide', href: URLS.rootCauseGuide },
+          { type: 'secondary', label: 'Identify solutions guide', href: URLS.identifySolutionsGuide },
           { type: 'secondary', label: 'DOWNTIME Waste Identification', href: URLS.downtimeGuide }
         ],
-        footnote: 'Plan workshop guide also available if you want to do this with your team.   <a href="{{faqPlan}}">FAQ: Plan phase questions</a>'
+        footnote: '<a href="{{faqPlan}}">FAQ: Plan phase questions</a>'
       },
 
       // Initiative Lead - stuck on Do
@@ -588,10 +604,11 @@
           { type: 'primary', label: 'Read the FAQ', href: URLS.faq },
           { type: 'secondary', label: 'Contact PBT', href: URLS.pbtBooking }
         ],
-        footnote: 'PBT contacts: Natalie Gray or Deanne Roze.'
+        footnote: 'PBT contact: <a href="{{pbtBooking}}">ve.pmo@rmit.edu.au</a>.'
       },
 
       // Initiative Lead - wrapping up
+      // Note: Quarterly Showcase reference removed from this footnote
       'r-lead-wrapup': {
         variant: 'lead',
         eyebrow: 'For Initiative Leads (wrapping up)',
@@ -601,7 +618,7 @@
           { type: 'primary', label: 'Open the Decisions & Benefits guide', href: URLS.decisionsGuide },
           { type: 'secondary', label: 'See a completed Worksheet', href: URLS.workedExample }
         ],
-        footnote: 'If the result is interesting to other teams, ask your sponsor about presenting at the next <a href="{{quarterlyShowcase}}">Quarterly Showcase</a>.'
+        footnote: 'Bring the completed Worksheet to your sponsor for sign-off. They\u2019ll review and decide what (if anything) scales further.'
       }
     }
   };
@@ -693,7 +710,7 @@
     var html = '<div class="dtree-result ' + variantClass + '">';
     html += '<div class="dtree-result-eyebrow">' + escapeHtml(r.eyebrow) + '</div>';
     html += '<h2 class="dtree-result-title">' + escapeHtml(r.title) + '</h2>';
-    html += '<p class="dtree-result-why">' + r.why + '</p>';  // why allows HTML (strong tags)
+    html += '<p class="dtree-result-why">' + r.why + '</p>';
     html += '<div class="dtree-result-actions">';
     r.actions.forEach(function(action) {
       var btnClass = action.type === 'primary' ? 'dtree-btn-primary' : 'dtree-btn-secondary';
@@ -789,11 +806,9 @@
     return String(str).replace(/"/g, '&quot;');
   }
   function scrollToTop() {
-    // Smooth-scroll the widget into view (helpful in SharePoint where the page might be long)
     try {
       widget.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (e) {
-      // Fallback for older browsers
       widget.scrollIntoView();
     }
   }
