@@ -412,10 +412,10 @@
     // ---- Plan-phase Improvement Worksheet Guides ----------------
     // Individual files in the "Improvement Worksheet Guides" folder.
     // Each covers one Plan panel from the Worksheet.
-    problemDefinitionGuide: '',   // Panel 1: Problem statement
-    smartTargetGuide:       '',   // Panel 2: Target outcome (SMART)
-    rootCauseGuide:         '',   // Panel 3: Root cause
-    identifySolutionsGuide: '',   // Panel 4: Identify solutions
+    problemDefinitionGuide: 'https://rmiteduau.sharepoint.com/:w:/s/CoVEContinuousImprovement/IQCIFtSrKtd_S5B5cukrKw8GAdYtNd0i2HMP8p74-RGSGow',   // Panel 1: Problem statement
+    smartTargetGuide:       'https://rmiteduau.sharepoint.com/:w:/s/CoVEContinuousImprovement/IQAx2hKTtAudR52yAFXWxPw9AaimqIA9eeX91SyuTgGouL8',   // Panel 2: Target outcome (SMART)
+    rootCauseGuide:         'https://rmiteduau.sharepoint.com/:w:/s/CoVEContinuousImprovement/IQAfuFSTpSBxSIbEOMaDq0TCAdEz6t3oQ8g2Qj131vo1wOc',   // Panel 3: Root cause
+    identifySolutionsGuide: 'https://rmiteduau.sharepoint.com/:w:/s/CoVEContinuousImprovement/IQDal8YAx76dRLQPtb5xTYRYAZF7ysoZ5MkShqj4lBtHicg',   // Panel 4: Identify solutions
 
     // ---- Do / Check / Act guides -------------------------------
     testPlanGuide:      'https://rmiteduau.sharepoint.com/:w:/s/CoVEContinuousImprovement/IQBSJbo_DM_sSr0OmQvj3hdnAQ-y_8Q1WtY7QGZKrNPjGIo',
@@ -734,18 +734,12 @@
 
   // Substitute {{urlName}} placeholders in footnote strings with values from URLS.
   // Falls back to '#' if a key is missing or empty.
-  // Also injects target="_blank" rel="noopener" into any <a> tag that doesn't already
-  // have a target attribute, so footnote links open in a new tab rather than
-  // inside the iframe / current window.
   function resolveFootnote(footnote) {
-    var resolved = footnote.replace(/\{\{(\w+)\}\}/g, function(match, key) {
+    return footnote.replace(/\{\{(\w+)\}\}/g, function(match, key) {
       var url = URLS[key];
       if (url === undefined || url === null || url === '') return '#';
       return url;
     });
-    // Add target="_blank" rel="noopener" to <a> tags that don't already have a target.
-    resolved = resolved.replace(/<a\s+(?![^>]*\btarget=)([^>]*?)>/gi, '<a target="_blank" rel="noopener" $1>');
-    return resolved;
   }
 
   // ============================================================
