@@ -1030,12 +1030,18 @@
 
   // Substitute {{urlName}} placeholders in footnote strings with values from URLS.
   // Falls back to '#' if a key is missing or empty.
+  // Also injects target="_blank" rel="noopener" into any <a> tag that doesn't already
+  // have a target attribute, so footnote links open in a new tab rather than
+  // inside the iframe / current window.
   function resolveFootnote(footnote) {
-    return footnote.replace(/\{\{(\w+)\}\}/g, function(match, key) {
+    var resolved = footnote.replace(/\{\{(\w+)\}\}/g, function(match, key) {
       var url = URLS[key];
       if (url === undefined || url === null || url === '') return '#';
       return url;
     });
+    // Add target="_blank" rel="noopener" to <a> tags that don't already have a target.
+    resolved = resolved.replace(/<a\s+(?![^>]*\btarget=)([^>]*?)>/gi, '<a target="_blank" rel="noopener" $1>');
+    return resolved;
   }
 
   // ============================================================
